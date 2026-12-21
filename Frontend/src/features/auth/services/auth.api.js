@@ -1,61 +1,51 @@
+import axios from 'axios';
 
-import axios from 'axios'
+const API_URL = import.meta.env.VITE_BACKEND_URL || 'http://localhost:3000';
 
+const api = axios.create({
+    baseURL: API_URL,
+    withCredentials: true,
+});
 
-const API_URL = process.env.BACKEND_URL || 'http://localhost:3000';
-
-
-
-export async function registbodyer({ username, email, password }) {
-
+export async function register({ username, email, password }) {
     try {
-        const response = await axios.post(`${API_URL}api/auth/register`, {
-            username, email, password
-        }, {
-            withCredentials: true
-        })
-
-        return response.data
-
+        const response = await api.post('/api/auth/register', {
+            username,
+            email,
+            password,
+        });
+        return response.data;
     } catch (err) {
         console.log(err);
     }
-
 }
 
-
-
-export async function login({ username, email, password }) {
-
+export async function login({ email, password }) {
     try {
-        const response = await axios.post(`${API_URL}api/auth/login`, {
-            email, password
-        }, {
-            withCredentials: true
-        })
-
-        return response.data
-
+        const response = await api.post('/api/auth/login', {
+            email,
+            password,
+        });
+        return response.data;
     } catch (err) {
         console.log(err);
     }
-
 }
 
-
-export async function logout({ username, email, password }) {
-
+export async function logout() {
     try {
-        const response = await axios.post(`${API_URL}api/auth/login`, {
-            email, password
-        }, {
-            withCredentials: true
-        })
-
-        return response.data
-
+        const response = await api.get('/api/auth/logout');
+        return response.data;
     } catch (err) {
         console.log(err);
     }
+}
 
-}   
+export async function getme() {
+    try {
+        const response = await api.get('/api/auth/getme');
+        return response.data;
+    } catch (err) {
+        console.log(err);
+    }
+}
