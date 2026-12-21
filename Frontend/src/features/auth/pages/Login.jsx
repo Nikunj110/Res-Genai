@@ -1,8 +1,11 @@
 import { useState } from "react";
-import { Link } from "react-router";
+import { Link, useNavigate } from "react-router";
+import { useAuth } from "../hooks/useAuth.js";
 import "../auth.form.scss";
 
 const Login = () => {
+    const navigate = useNavigate();
+    const { loading, handleLogin } = useAuth();
     const [formData, setFormData] = useState({
         email: "",
         password: "",
@@ -14,9 +17,12 @@ const Login = () => {
         setFormData((prev) => ({ ...prev, [name]: value }));
     };
 
-    const handleSubmit = (e) => {
+    const handleSubmit = async (e) => {
         e.preventDefault();
-        // TODO: connect to POST /api/auth/login
+        const data = await handleLogin(formData);
+        if (data?.user) {
+            navigate("/");
+        }
     };
 
     return (
@@ -77,8 +83,8 @@ const Login = () => {
                         </div>
                     </div>
 
-                    <button type="submit" className="button primary-button">
-                        Login
+                    <button type="submit" className="button primary-button" disabled={loading}>
+                        {loading ? "Logging in..." : "Login"}
                     </button>
                 </form>
 

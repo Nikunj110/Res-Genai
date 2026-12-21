@@ -19,6 +19,8 @@ export const useAuth = () => {
                 setUser(data.user);
             }
             return data;
+        } catch (err) {
+            console.error(err);
         } finally {
             setLoading(false);
         }
@@ -32,6 +34,8 @@ export const useAuth = () => {
                 setUser(data.user);
             }
             return data;
+        } catch (err) {
+            console.error(err);
         } finally {
             setLoading(false);
         }
@@ -43,6 +47,8 @@ export const useAuth = () => {
             const data = await logout();
             setUser(null);
             return data;
+        } catch (err) {
+            console.error(err);
         } finally {
             setLoading(false);
         }
