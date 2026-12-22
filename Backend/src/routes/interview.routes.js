@@ -17,4 +17,26 @@ interviewRouter.post(
     interviewController.generateInterviewReportController
 );
 
+/**
+ * @route GET /api/interview/
+ * @description Fetch all interview reports for the authenticated user.
+ * @access private
+ */
+interviewRouter.get(
+    "/",
+    authMiddleware.authUser,
+    interviewController.getAllInterviewReportsController
+);
+
+/**
+ * @route GET /api/interview/report/:interviewId
+ * @description Fetch a single interview report by ID for the authenticated user.
+ * @access private
+ */
+interviewRouter.get(
+    "/report/:interviewId",
+    authMiddleware.authUser,
+    interviewController.getInterviewReportByIdController
+);
+
 module.exports = interviewRouter;

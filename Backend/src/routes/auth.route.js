@@ -7,7 +7,7 @@ authRouter.post("/register", registerUserController)
 authRouter.post("/login", loginUserController)
 authRouter.get("/logout", logoutUserController)
 
-authRouter.get("/getme", getMeController)
+authRouter.get("/getme", authMiddeware.authUser, getMeController)
 
 
 module.exports = authRouter;
