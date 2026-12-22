@@ -111,8 +111,89 @@ async function getInterviewReportByIdController(req, res) {
     }
 }
 
+async function updateCompletedTasksController(req, res) {
+    try {
+        const { interviewId } = req.params;
+        const { completedTasks } = req.body || {};
+
+        if (!mongoose.Types.ObjectId.isValid(interviewId)) {
+            return res.status(400).json({
+                message: "Invalid interview report ID"
+            });
+        }
+
+        if (!Array.isArray(completedTasks) || !completedTasks.every((item) => typeof item === "string")) {
+            return res.status(400).json({
+                message: "completedTasks must be an array of strings"
+            });
+        }
+
+        const uniqueTasks = [...new Set(completedTasks)];
+
+        const interviewReport = await interviewReportModel.findOneAndUpdate(
+            { _id: interviewId, user: req.user.id },
+            { $set: { completedTasks: uniqueTasks } },
+            { returnDocument: "after" }
+        );
+
+        if (!interviewReport) {
+            return res.status(404).json({
+                message: "Interview report not found"
+            });
+        }
+
+        return res.status(200).json({
+            message: "Preparation progress updated successfully",
+            completedTasks: interviewReport.completedTasks,
+            interviewReport
+        });
+    } catch (error) {
+        console.error("Error updating preparation progress:", error);
+        return res.status(500).json({
+            message: "Failed to update preparation progress",
+            error: error.message
+        });
+    }
+}
+
+async function deleteInterviewReportController(req, res) {
+    try {
+        const { interviewId } = req.params;
+
+        if (!mongoose.Types.ObjectId.isValid(interviewId)) {
+            return res.status(400).json({
+                message: "Invalid interview report ID"
+            });
+        }
+
+        const deleted = await interviewReportModel.findOneAndDelete({
+            _id: interviewId,
+            user: req.user.id
+        });
+
+        if (!deleted) {
+            return res.status(404).json({
+                message: "Interview report not found"
+            });
+        }
+
+        return res.status(200).json({
+            message: "Interview report deleted successfully",
+            interviewId: deleted._id
+        });
+    } catch (error) {
+        console.error("Error deleting interview report:", error);
+        return res.status(500).json({
+            message: "Failed to delete interview report",
+            error: error.message
+        });
+    }
+}
+
 module.exports = {
     generateInterviewReportController,
     getAllInterviewReportsController,
-    getInterviewReportByIdController
+    getInterviewReportByIdController,
+    updateCompletedTasksController,
+    deleteInterviewReportController
 };

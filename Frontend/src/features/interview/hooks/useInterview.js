@@ -4,6 +4,8 @@ import {
     generateInterviewReport,
     getAllInterviewReports,
     getInterviewReportById,
+    updateCompletedTasks,
+    deleteInterviewReport,
 } from "../services/interview.api.js";
 
 export const useInterview = () => {
@@ -83,6 +85,61 @@ export const useInterview = () => {
         [setError, setLoading, setReport]
     );
 
+    const saveCompletedTasks = useCallback(
+        async (interviewId, completedTasks) => {
+            let previousTasks = null;
+            setReport((prev) => {
+                if (!prev || prev._id !== interviewId) return prev;
+                previousTasks = prev.completedTasks || [];
+                return { ...prev, completedTasks };
+            });
+
+            try {
+                const data = await updateCompletedTasks(interviewId, completedTasks);
+                if (data?.interviewReport) {
+                    setReport(data.interviewReport);
+                    setReports((prev) =>
+                        prev.map((item) =>
+                            item._id === interviewId
+                                ? { ...item, completedTasks: data.completedTasks }
+                                : item
+                        )
+                    );
+                }
+                return true;
+            } catch (err) {
+                console.error(err);
+                if (previousTasks !== null) {
+                    setReport((prev) =>
+                        prev && prev._id === interviewId
+                            ? { ...prev, completedTasks: previousTasks }
+                            : prev
+                    );
+                }
+                return false;
+            }
+        },
+        [setReport, setReports]
+    );
+
+    const deleteReport = useCallback(
+        async (interviewId) => {
+            setError("");
+            try {
+                await deleteInterviewReport(interviewId);
+                setReports((prev) => prev.filter((item) => item._id !== interviewId));
+                setReport((prev) => (prev && prev._id === interviewId ? null : prev));
+                return true;
+            } catch (err) {
+                const message =
+                    err?.response?.data?.message?.trim() || "Failed to delete interview report.";
+                setError(message);
+                return false;
+            }
+        },
+        [setError, setReport, setReports]
+    );
+
     return {
         loading,
         report,
@@ -92,5 +149,7 @@ export const useInterview = () => {
         generateReport,
         getReports,
         getReportById,
+        saveCompletedTasks,
+        deleteReport,
     };
 };

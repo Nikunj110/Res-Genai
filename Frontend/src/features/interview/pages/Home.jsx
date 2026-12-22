@@ -5,6 +5,7 @@ import { useInterview } from "../hooks/useInterview.js";
 import "../style/home.scss";
 
 const MAX_FILE_SIZE_BYTES = 3 * 1024 * 1024;
+const MAX_JD_CHARS = 5000;
 
 function formatFileSize(bytes) {
     if (bytes < 1024) return `${bytes} B`;
@@ -109,15 +110,12 @@ const Home = () => {
 
             <main className="home-container">
                 <section className="hero">
-                    <span className="badge">AI Interview Prep</span>
                     <h1>
-                        Turn your resume into a{" "}
-                        <span className="highlight">personalized interview plan</span>
+                        Create Your Custom <span className="highlight">Interview Plan</span>
                     </h1>
                     <p>
-                        Paste the job description, upload your PDF resume, and get a tailored match
-                        score, technical &amp; behavioral questions, skill gaps, and a day-by-day
-                        prep roadmap.
+                        Let our AI analyze the job requirements and your unique profile to build a
+                        winning preparation strategy.
                     </p>
                 </section>
 
@@ -129,26 +127,47 @@ const Home = () => {
                     )}
 
                     <div className="interview-grid">
-                        <div className="panel">
-                            <div className="field-group jd-field grow">
-                                <div className="field-header">
+                        <div className="panel panel-left">
+                            <div className="panel-title-row">
+                                <div className="panel-title">
+                                    <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
+                                        <rect x="2" y="7" width="20" height="14" rx="2" ry="2" />
+                                        <path d="M16 21V5a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v16" />
+                                    </svg>
                                     <label htmlFor="jobDescription">Target Job Description</label>
-                                    <span className="tag required">Required</span>
                                 </div>
+                                <span className="tag required">REQUIRED</span>
+                            </div>
+
+                            <div className="textarea-wrap">
                                 <textarea
                                     id="jobDescription"
-                                    placeholder="Paste the role, responsibilities, and required skills here..."
+                                    maxLength={MAX_JD_CHARS}
+                                    placeholder={`Paste the full job description here...\ne.g. 'Software Engineer requiring proficiency in Node.js, React, PostgreSQL, and system design...'`}
                                     value={jobDescription}
                                     onChange={(e) => setJobDescription(e.target.value)}
                                 />
+                                <span className="char-counter">
+                                    {jobDescription.length} / {MAX_JD_CHARS} chars
+                                </span>
                             </div>
                         </div>
 
-                        <div className="panel">
+                        <div className="panel panel-right">
+                            <div className="panel-title-row">
+                                <div className="panel-title">
+                                    <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
+                                        <path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2" />
+                                        <circle cx="12" cy="7" r="4" />
+                                    </svg>
+                                    <span>Your Profile</span>
+                                </div>
+                            </div>
+
                             <div className="field-group">
                                 <div className="field-header">
-                                    <label htmlFor="resume">Upload Resume (PDF)</label>
-                                    <span className="tag">Max 3 MB</span>
+                                    <label htmlFor="resume">Upload Resume</label>
+                                    <span className="tag required">BEST RESULTS</span>
                                 </div>
                                 <input
                                     ref={fileInputRef}
@@ -208,47 +227,67 @@ const Home = () => {
                                                 viewBox="0 0 24 24"
                                                 fill="none"
                                                 stroke="currentColor"
-                                                strokeWidth="1.8"
+                                                strokeWidth="1.9"
                                                 strokeLinecap="round"
                                                 strokeLinejoin="round"
                                             >
-                                                <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4" />
-                                                <polyline points="17 8 12 3 7 8" />
-                                                <line x1="12" y1="3" x2="12" y2="15" />
+                                                <polyline points="16 16 12 12 8 16" />
+                                                <line x1="12" y1="12" x2="12" y2="21" />
+                                                <path d="M20.39 18.39A5 5 0 0 0 18 9h-1.26A8 8 0 1 0 3 16.3" />
                                             </svg>
                                             <span className="drop-title">
-                                                Click to upload or drag &amp; drop PDF
+                                                Click to upload or drag &amp; drop
                                             </span>
-                                            <span className="drop-hint">
-                                                PDF format only &bull; up to 3 MB
-                                            </span>
+                                            <span className="drop-hint">PDF only (Max 3MB)</span>
                                         </>
                                     )}
                                 </div>
                             </div>
 
-                            <div className="field-group grow">
+                            <div className="or-divider">
+                                <span>OR</span>
+                            </div>
+
+                            <div className="field-group">
                                 <div className="field-header">
-                                    <label htmlFor="selfDescription">Quick Self Description</label>
-                                    <span className="tag">Optional with PDF</span>
+                                    <label htmlFor="selfDescription">Quick Self-Description</label>
                                 </div>
                                 <textarea
                                     id="selfDescription"
-                                    placeholder="Briefly summarize your experience, projects, and the role you're targeting..."
+                                    placeholder="Briefly describe your experience, key skills, and years of experience if you don't have a resume handy..."
                                     value={selfDescription}
                                     onChange={(e) => setSelfDescription(e.target.value)}
                                 />
+                            </div>
+
+                            <div className="info-callout">
+                                <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                                    <circle cx="12" cy="12" r="10" />
+                                    <line x1="12" y1="16" x2="12" y2="12" stroke="#0d111a" strokeWidth="2.2" strokeLinecap="round" />
+                                    <circle cx="12" cy="8" r="1.2" fill="#0d111a" />
+                                </svg>
+                                <span>
+                                    Either a <strong>Resume</strong> or a{" "}
+                                    <strong>Self Description</strong> is required to generate a
+                                    personalized plan.
+                                </span>
                             </div>
                         </div>
                     </div>
 
                     <div className="card-footer">
                         <span className="footer-note">
-                            Powered by Gemini &bull; Your reports are saved to your account.
+                            AI-Powered Strategy Generation &bull; Approx 15–30s
                         </span>
                         <button type="submit" className="generate-btn" disabled={loading}>
-                            {loading && <span className="spinner spinner-sm" aria-hidden="true" />}
-                            {loading ? "Generating report..." : "Generate Interview Plan"}
+                            {loading ? (
+                                <span className="spinner spinner-sm" aria-hidden="true" />
+                            ) : (
+                                <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                                    <path d="M12 2l2.4 7.4H22l-6.2 4.5 2.4 7.4L12 16.8l-6.2 4.5 2.4-7.4L2 9.4h7.6z" />
+                                </svg>
+                            )}
+                            {loading ? "Generating Strategy..." : "Generate My Interview Strategy"}
                         </button>
                     </div>
                 </form>
@@ -266,6 +305,11 @@ const Home = () => {
                                 const dateLabel = item.createdAt
                                     ? new Date(item.createdAt).toLocaleDateString()
                                     : "";
+                                const total = (item.preparationPlan || []).reduce(
+                                    (sum, dayItem) => sum + (dayItem.tasks?.length || 0),
+                                    0
+                                );
+                                const done = item.completedTasks?.length || 0;
                                 return (
                                     <button
                                         key={item._id}
@@ -290,7 +334,7 @@ const Home = () => {
                                                 {item.skillGaps?.length || 0} skill gaps
                                             </span>
                                             <span>
-                                                {item.preparationPlan?.length || 0}-day plan
+                                                {done}/{total} done
                                             </span>
                                         </div>
                                     </button>

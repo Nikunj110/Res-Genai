@@ -39,4 +39,26 @@ interviewRouter.get(
     interviewController.getInterviewReportByIdController
 );
 
+/**
+ * @route PATCH /api/interview/report/:interviewId/tasks
+ * @description Persist completed preparation plan tasks for an interview report.
+ * @access private
+ */
+interviewRouter.patch(
+    "/report/:interviewId/tasks",
+    authMiddleware.authUser,
+    interviewController.updateCompletedTasksController
+);
+
+/**
+ * @route DELETE /api/interview/report/:interviewId
+ * @description Delete an interview report owned by the authenticated user.
+ * @access private
+ */
+interviewRouter.delete(
+    "/report/:interviewId",
+    authMiddleware.authUser,
+    interviewController.deleteInterviewReportController
+);
+
 module.exports = interviewRouter;
