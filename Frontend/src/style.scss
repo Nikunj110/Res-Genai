@@ -15,3 +15,45 @@ body,
     -webkit-font-smoothing: antialiased;
     -moz-osx-font-smoothing: grayscale;
 }
+
+button,
+input,
+textarea {
+    font-family: inherit;
+}
+
+.page-loader {
+    min-height: 100vh;
+    width: 100%;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 1rem;
+    background-color: #050507;
+    color: #9ca3af;
+    font-size: 0.95rem;
+}
+
+.spinner {
+    width: 32px;
+    height: 32px;
+    border: 3px solid rgba(255, 255, 255, 0.12);
+    border-top-color: #e11d48;
+    border-radius: 50%;
+    animation: spin 0.75s linear infinite;
+
+    &.spinner-sm {
+        width: 16px;
+        height: 16px;
+        border-width: 2px;
+        border-color: rgba(255, 255, 255, 0.35);
+        border-top-color: #ffffff;
+    }
+}
+
+@keyframes spin {
+    to {
+        transform: rotate(360deg);
+    }
+}
