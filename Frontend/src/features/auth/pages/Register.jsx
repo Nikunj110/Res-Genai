@@ -5,7 +5,7 @@ import "../auth.form.scss";
 
 const Register = () => {
     const navigate = useNavigate();
-    const { loading, handleRegister } = useAuth();
+    const { loading, error, handleRegister } = useAuth();
     const [formData, setFormData] = useState({
         username: "",
         email: "",
@@ -35,6 +35,12 @@ const Register = () => {
                 </div>
 
                 <form onSubmit={handleSubmit}>
+                    {error && (
+                        <div className="form-error" role="alert">
+                            {error}
+                        </div>
+                    )}
+
                     <div className="input-group">
                         <label htmlFor="username">Username</label>
                         <input
