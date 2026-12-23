@@ -30,3 +30,15 @@ export async function getInterviewReportById(interviewId) {
     const response = await api.get(`/api/interview/report/${interviewId}`);
     return response.data;
 }
+
+export async function updateCompletedTasks(interviewId, completedTasks) {
+    const response = await api.patch(`/api/interview/report/${interviewId}/tasks`, {
+        completedTasks,
+    });
+    return response.data;
+}
+
+export async function deleteInterviewReport(interviewId) {
+    const response = await api.delete(`/api/interview/report/${interviewId}`);
+    return response.data;
+}
